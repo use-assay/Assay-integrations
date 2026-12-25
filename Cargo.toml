@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/*"]
+members = ["crates/*", "contracts/*"]
 
 [workspace.package]
 version = "0.0.0"
@@ -11,6 +11,7 @@ publish = false
 # Both come from one commit, so the interface and the registry it is tested
 # against cannot drift apart. Move them together, in a commit of their own.
 [workspace.dependencies]
+assay-guard = { path = "crates/assay-guard" }
 assay-gate = { git = "https://github.com/use-assay/Assay", rev = "f74878a30bfcf9e4b0ca063928f63c278cfcb35b" }
 assay-safety-registry = { git = "https://github.com/use-assay/Assay", rev = "f74878a30bfcf9e4b0ca063928f63c278cfcb35b" }
 soroban-sdk = "30.1.0"
