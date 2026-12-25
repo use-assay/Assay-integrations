@@ -3,8 +3,12 @@
 Guard code for Soroban contracts that check an asset with
 [Assay](https://github.com/use-assay/Assay) before accepting it.
 
-**Status: pre-alpha, not audited, not on crates.io.** One crate, `assay-guard`. The
-worked example that moves real tokens is not written yet.
+**Status: pre-alpha, not audited, not on crates.io, not deployed.**
+
+| | |
+|---|---|
+| [`crates/assay-guard`](crates/assay-guard/src/lib.rs) | The guard: one function that returns the attestation or a reason to refuse |
+| [`contracts/vault`](contracts/vault/src/lib.rs) | A token vault built on it, tested with real Stellar Asset Contracts |
 
 ## What it does
 
@@ -71,6 +75,19 @@ each.
 
 A window of zero is refused because the registry reads it as "never expires" and
 `assay-gate` reads it as "this second only".
+
+## The vault
+
+It shows three decisions a real integration has to make:
+
+- **Deposits are checked, withdrawals are not.** When an asset turns bad, or the registry
+  stops answering, the people already holding it must still be able to leave.
+- **The check comes before any call to the asset.** A refused token contract never runs.
+- **There is no admin.** Nobody can loosen the policy, and nobody can repair it either: if
+  the registry moves, the vault takes no more deposits.
+
+One of its tests shows the loss a loose policy allows: an issuer claws back everything the
+vault holds, and depositors are left with balances it cannot pay.
 
 ## What it cannot do
 

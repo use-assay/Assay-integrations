@@ -1,0 +1,20 @@
+[package]
+name = "assay-example-vault"
+description = "A token vault that refuses any asset Assay cannot vouch for"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["lib", "cdylib"]
+doctest = false
+
+[dependencies]
+assay-guard.workspace = true
+soroban-sdk.workspace = true
+
+[dev-dependencies]
+assay-gate.workspace = true
+assay-safety-registry.workspace = true
+soroban-sdk = { workspace = true, features = ["testutils"] }
