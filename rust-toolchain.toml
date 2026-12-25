@@ -1,0 +1,5 @@
+# The Assay contracts at the pinned commit are built with this version.
+[toolchain]
+channel = "1.98.1"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32v1-none"]
