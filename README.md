@@ -1,6 +1,105 @@
 # assay-integrations
 
-Guard code and worked examples for Soroban contracts that check an asset with
+Guard code for Soroban contracts that check an asset with
 [Assay](https://github.com/use-assay/Assay) before accepting it.
 
-**Status: pre-alpha. Nothing is usable yet.**
+**Status: pre-alpha, not audited, not on crates.io.** One crate, `assay-guard`. The
+worked example that moves real tokens is not written yet.
+
+## What it does
+
+Assay scans Stellar assets for what their issuer can do to a holder, such as freezing or
+clawing back a balance, and writes the result to an on-chain registry. `assay-guard`
+reads that registry from your contract and refuses the asset unless the answer is clear.
+
+```rust
+use assay_guard::{assay_gate, require_safe, Policy, Refusal};
+use soroban_sdk::{contract, contractimpl, contracttype, Address, Env};
+
+#[contracttype]
+enum Key {
+    Registry,
+    Policy,
+}
+
+#[contract]
+pub struct Vault;
+
+#[contractimpl]
+impl Vault {
+    pub fn __constructor(env: Env, registry: Address) -> Result<(), Refusal> {
+        let policy = Policy {
+            max_severity: 2,
+            max_age_secs: 24 * 60 * 60,
+            refused_mechanics: assay_gate::MECH_AUTH_REVOCABLE | assay_gate::MECH_CLAWBACK_ENABLED,
+        };
+        policy.validate()?;
+        env.storage().instance().set(&Key::Registry, &registry);
+        env.storage().instance().set(&Key::Policy, &policy);
+        Ok(())
+    }
+
+    pub fn deposit(env: Env, from: Address, asset: Address, amount: i128) -> Result<(), Refusal> {
+        from.require_auth();
+        let registry: Address = env.storage().instance().get(&Key::Registry).unwrap();
+        let policy: Policy = env.storage().instance().get(&Key::Policy).unwrap();
+        require_safe(&env, &registry, &asset, &policy)?;
+        // The asset passed. Check `amount`, then transfer.
+        let _ = amount;
+        Ok(())
+    }
+}
+```
+
+The tests compile this example and check that it refuses an unattested asset.
+
+## What it refuses
+
+| Code | `Refusal` | When |
+|---|---|---|
+| 1 | `InvalidPolicy` | A severity over 4, or a freshness window of zero |
+| 2 | `RegistryUnavailable` | The call failed, or the answer could not be read |
+| 3 | `Unattested` | Never attested, or revoked |
+| 4 | `Stale` | Older than the policy allows |
+| 5 | `SeverityTooHigh` | Over the policy's ceiling |
+| 6 | `Inconsistent` | The attestation contradicts itself |
+| 7 | `IssuerCanTakeIt` | The issuer has a power the policy refuses |
+
+Set both the ceiling and the mechanics. A freeze-capable issuer can sit under the
+ceiling, and a blocklisted scam can have no issuer powers at all. The tests hold one of
+each.
+
+A window of zero is refused because the registry reads it as "never expires" and
+`assay-gate` reads it as "this second only".
+
+## What it cannot do
+
+- **It does not say an asset is safe.** It says Assay attested it, recently, within your
+  policy. An issuer can change its flags after the attestation.
+- **It believes the registry you name.** Never take that address from a caller. A test
+  shows an impostor registry being believed.
+- It does not check later. An asset accepted today can be refused tomorrow while you
+  still hold it.
+- It cannot catch running out of the transaction's resource limits. That fails the whole
+  transaction.
+
+## Versions
+
+`assay-gate` and the registry used in the tests come from one Assay commit, named in
+[Cargo.toml](Cargo.toml). It has registry interface version 6. A deployed registry can be
+older: call its `version()` before relying on it. If its answer has a different shape,
+the guard refuses every asset, and a test shows that too.
+
+## Development
+
+rustup installs the pinned toolchain.
+
+```sh
+git clone https://github.com/use-assay/assay-integrations.git
+cd assay-integrations
+make test lint check-wasm
+```
+
+## Licence
+
+Apache-2.0

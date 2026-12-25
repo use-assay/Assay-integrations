@@ -1,0 +1,18 @@
+[package]
+name = "assay-guard"
+description = "Refuse any asset Assay cannot vouch for"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+assay-gate.workspace = true
+soroban-sdk.workspace = true
+
+[dev-dependencies]
+assay-safety-registry.workspace = true
+soroban-sdk = { workspace = true, features = ["testutils"] }
