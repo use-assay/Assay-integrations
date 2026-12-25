@@ -31,8 +31,7 @@ impl Vault {
         let policy = Policy {
             max_severity: 2,
             max_age_secs: 24 * 60 * 60,
-            refused_mechanics: assay_gate::MECH_AUTH_REVOCABLE
-                | assay_gate::MECH_CLAWBACK_ENABLED,
+            refused_mechanics: assay_gate::MECH_AUTH_REVOCABLE | assay_gate::MECH_CLAWBACK_ENABLED,
         };
         policy.validate()?;
         env.storage().instance().set(&Key::Registry, &registry);
