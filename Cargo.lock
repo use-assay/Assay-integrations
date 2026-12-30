@@ -764,6 +764,32 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "40404c3f5f511ec4da6fe866ddf6a717c309fdbb69fbbad7b0f3edab8f2e835f"
 
 [[package]]
+name = "evidence"
+version = "0.0.0"
+dependencies = [
+ "assay-example-vault",
+ "assay-gate",
+ "assay-guard",
+ "assay-safety-registry",
+ "soroban-sdk",
+]
+
+[[package]]
+name = "evidence-bare"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "evidence-gated"
+version = "0.0.0"
+dependencies = [
+ "assay-guard",
+ "soroban-sdk",
+]
+
+[[package]]
 name = "ff"
 version = "0.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"

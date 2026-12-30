@@ -1,6 +1,8 @@
 [workspace]
 resolver = "2"
-members = ["crates/*", "contracts/*"]
+members = ["crates/*", "contracts/*", "evidence", "evidence/gated", "evidence/bare"]
+# The evidence crates need compiled contracts, which `make evidence` builds.
+default-members = ["crates/*", "contracts/*"]
 
 [workspace.package]
 version = "0.0.0"
