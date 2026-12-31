@@ -1,0 +1,17 @@
+# name	instructions (or bytes, for a size)	memory	entries read	bytes written
+guard: passes	770469	2480781	5	0
+guard: InvalidPolicy	253538	1204063	2	0
+guard: RegistryUnavailable	276024	1208679	3	0
+guard: Unattested	738455	2479373	5	0
+guard: Stale	770469	2480781	5	0
+guard: SeverityTooHigh	770469	2480781	5	0
+guard: IssuerCanTakeIt	770469	2480781	5	0
+registry `is_safe`, called directly	501576	1275694	3	0
+vault `check`	964784	2517689	5	0
+vault `deposit`, first	1280406	2521790	11	704
+vault `deposit`, later	1285797	2522878	11	704
+vault `withdraw`, no guard	688069	1277424	8	704
+vault `deposit`, refused	990213	2523422	7	0
+size: contract without the guard	4316	0	0	0
+size: the same contract with it	7479	0	0	0
+size: the example vault	24571	0	0	0

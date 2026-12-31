@@ -73,6 +73,10 @@ Set both the ceiling and the mechanics. A freeze-capable issuer can sit under th
 ceiling, and a blocklisted scam can have no issuer powers at all. The tests hold one of
 each.
 
+[What it does, and what it costs](docs/gate-behaviour.md) shows each of these happening to
+compiled contracts, and what the guard says about nine real assets. It uses about 0.2% of a
+transaction's instruction limit and adds about 3 KB to a contract.
+
 A window of zero is refused because the registry reads it as "never expires" and
 `assay-gate` reads it as "this second only".
 
@@ -95,10 +99,14 @@ vault holds, and depositors are left with balances it cannot pay.
   policy. An issuer can change its flags after the attestation.
 - **It believes the registry you name.** Never take that address from a caller. A test
   shows an impostor registry being believed.
+- **It needs someone to keep attesting.** On 2026-12-30 every attestation in Assay's testnet
+  registry was over 100 days old, so a policy with a one-day window refused them all.
 - It does not check later. An asset accepted today can be refused tomorrow while you
   still hold it.
 - It cannot catch running out of the transaction's resource limits. That fails the whole
   transaction.
+
+The [threat model](docs/threat-model.md) lists what is and is not defended against.
 
 ## Versions
 
@@ -114,8 +122,11 @@ rustup installs the pinned toolchain.
 ```sh
 git clone https://github.com/use-assay/assay-integrations.git
 cd assay-integrations
-make test lint check-wasm
+make test lint check-wasm evidence
 ```
+
+`make evidence` also needs Python 3. To build another example, read
+[adding an integration](docs/adding-an-integration.md).
 
 ## Licence
 

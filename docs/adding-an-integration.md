@@ -1,0 +1,35 @@
+# Adding an integration
+
+An integration is a contract in `contracts/` that takes an asset in only when the guard allows it.
+[`contracts/vault`](../contracts/vault/src/lib.rs) is the one to copy from.
+
+## What it must do
+
+1. Take the registry address and the `Policy` when it is created, and call `policy.validate()`
+   there. Never take either from a caller.
+2. Call `require_safe` before any call to the asset, wherever value comes **in**.
+3. Leave the way **out** unchecked. If you think yours needs a check, write an ADR first.
+4. Tell the user why an asset was refused, as the vault's `check` does.
+5. Say in the crate's first lines that it is an example and not audited.
+
+## Tests it must have
+
+Use the real registry and a real Stellar Asset Contract, as the vault's tests do.
+
+- A clean asset gets in, and the tokens really move.
+- An unattested asset does not, and nothing moves.
+- An attestation that expires stops new entries.
+- After an asset is refused, whoever is already in can still get out.
+- One user cannot act for another. Use `mock_auths` with the wrong signer, because
+  `mock_all_auths` allows everything and proves nothing here.
+- A policy that makes no sense is refused at creation.
+
+## Checking it
+
+```sh
+make test lint check-wasm evidence
+```
+
+New crates in `contracts/` are picked up by themselves. If yours should appear in
+[gate-behaviour.md](gate-behaviour.md), add its calls to `evidence/tests/evidence.rs` and run
+`UPDATE_EVIDENCE=1 make evidence`.

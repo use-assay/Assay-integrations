@@ -24,6 +24,7 @@ jobs:
       - run: make lint
       - run: make test
       - run: make check-wasm
+      - run: make evidence
 
   # The one check to mark as required. A skipped required check counts as passing.
   ci-ok:
