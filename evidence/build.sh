@@ -1,19 +1,22 @@
 #!/usr/bin/env bash
-# Compiles the contracts that `make evidence` measures.
-#
-# soroban-sdk refuses a WASM build that the Stellar CLI did not start, because a
-# deployable contract needs steps only the CLI does. These are measured and thrown
-# away, so the version it looks for is set by hand. Do not deploy them.
+# Builds the contracts that `make evidence` measures, the way they would be built to
+# deploy them. Another CLI version can give other sizes, so it has to be this one.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-export STELLAR_CLI_VERSION=30.0.0
-build() { cargo build --quiet --release --locked --target wasm32v1-none "$@"; }
+version=30.1.0
+if [[ "$(stellar --version 2>/dev/null)" != *"stellar $version "* ]]; then
+  echo "make evidence needs Stellar CLI $version: https://github.com/stellar/stellar-cli/releases/tag/v$version" >&2
+  exit 1
+fi
+build() { stellar contract build --locked --out-dir "$PWD/target/evidence" "$@" >/dev/null; }
 
-build -p assay-example-vault -p assay-example-allowlist -p evidence-gated -p evidence-bare
+for package in assay-example-vault assay-example-allowlist evidence-gated evidence-bare; do
+  build --package "$package"
+done
 
 # The registry is built inside Assay's own workspace, at the pinned commit, so it
 # gets Assay's build settings and lock file.
 registry=$(cargo metadata --format-version 1 --locked |
   python3 -c 'import json,sys
 print(next(p["manifest_path"] for p in json.load(sys.stdin)["packages"] if p["name"] == "assay-safety-registry"))')
-build --manifest-path "$registry" --target-dir "$PWD/target/registry"
+CARGO_TARGET_DIR="$PWD/target/registry" build --manifest-path "$registry" --package assay-safety-registry

@@ -1,7 +1,9 @@
 # Your first 15 minutes
 
 From a clone to a change that the tests catch. You need Git and
-[rustup](https://rustup.rs). `make evidence` also needs Python 3.
+[rustup](https://rustup.rs). Step 3 also needs Python 3 and
+[Stellar CLI 30.1.0](https://github.com/stellar/stellar-cli/releases/tag/v30.1.0). You can skip it:
+CI runs it on every pull request.
 
 ## 1. Run the tests
 

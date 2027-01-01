@@ -60,8 +60,8 @@ fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("..")
 }
 
-fn wasm(dir: &str, name: &str) -> Vec<u8> {
-    let path = root().join(format!("target/{dir}wasm32v1-none/release/{name}.wasm"));
+fn wasm(name: &str) -> Vec<u8> {
+    let path = root().join(format!("target/evidence/{name}.wasm"));
     std::fs::read(&path).unwrap_or_else(|e| panic!("{}: {e}. Run `make evidence`", path.display()))
 }
 
@@ -79,10 +79,10 @@ impl World {
         env.ledger().set_timestamp(NOW);
         let registry = SafetyRegistryClient::new(
             &env,
-            &env.register(wasm("registry/", "assay_safety_registry").as_slice(), ()),
+            &env.register(wasm("assay_safety_registry").as_slice(), ()),
         );
         registry.init(&Address::generate(&env));
-        let probe = env.register(wasm("", "evidence_gated").as_slice(), ());
+        let probe = env.register(wasm("evidence_gated").as_slice(), ());
         World {
             asset: env
                 .register_stellar_asset_contract_v2(Address::generate(&env))
@@ -194,7 +194,7 @@ fn vault_costs() -> Vec<Row> {
     let vault = VaultClient::new(
         &world.env,
         &world.env.register(
-            wasm("", "assay_example_vault").as_slice(),
+            wasm("assay_example_vault").as_slice(),
             (&world.registry.address, CUSTODY),
         ),
     );
@@ -222,7 +222,7 @@ fn allowlist_costs() -> Vec<Row> {
     let list = AllowlistClient::new(
         &world.env,
         &world.env.register(
-            wasm("", "assay_example_allowlist").as_slice(),
+            wasm("assay_example_allowlist").as_slice(),
             (
                 Address::generate(&world.env),
                 &world.registry.address,
@@ -242,7 +242,7 @@ fn allowlist_costs() -> Vec<Row> {
 }
 
 fn sizes() -> Vec<Row> {
-    let size = |name| wasm("", name).len() as i64;
+    let size = |name| wasm(name).len() as i64;
     let (bare, gated) = (size("evidence_bare"), size("evidence_gated"));
     [
         ("size: contract without the guard", bare),

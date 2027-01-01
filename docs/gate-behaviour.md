@@ -6,8 +6,8 @@ Everything in the tables comes from running the compiled contracts:
 make evidence
 ```
 
-That builds the guard, the example vault and Assay's registry to WASM at the commit in
-[Cargo.toml](../Cargo.toml), calls them in the Soroban test environment, and fails if this
+That builds the guard, both examples and Assay's registry with the Stellar CLI, as you would to
+deploy them, with Assay at the commit in [Cargo.toml](../Cargo.toml). It calls them in the Soroban test environment, and fails if this
 page says something else or a figure in [costs.tsv](../evidence/costs.tsv) moved by more
 than a tenth. It needs no network once the dependencies are downloaded.
 
@@ -92,30 +92,30 @@ Policy: severity at most 2, at most a day old, no freezing, no clawback.
 
 | Call | Instructions | Share of the limit | Memory, bytes | Entries read | Bytes written |
 |---|---:|---:|---:|---:|---:|
-| guard: passes | 770 469 | 0.19% | 2 480 781 | 5 | 0 |
-| guard: InvalidPolicy | 253 538 | 0.06% | 1 204 063 | 2 | 0 |
-| guard: RegistryUnavailable | 276 024 | 0.07% | 1 208 679 | 3 | 0 |
-| guard: Unattested | 738 455 | 0.18% | 2 479 373 | 5 | 0 |
-| guard: Stale | 770 469 | 0.19% | 2 480 781 | 5 | 0 |
-| guard: SeverityTooHigh | 770 469 | 0.19% | 2 480 781 | 5 | 0 |
-| guard: IssuerCanTakeIt | 770 469 | 0.19% | 2 480 781 | 5 | 0 |
-| registry `is_safe`, called directly | 501 576 | 0.13% | 1 275 694 | 3 | 0 |
-| vault `check` | 964 784 | 0.24% | 2 517 689 | 5 | 0 |
-| vault `deposit`, first | 1 280 406 | 0.32% | 2 521 790 | 11 | 704 |
-| vault `deposit`, later | 1 285 797 | 0.32% | 2 522 878 | 11 | 704 |
-| vault `withdraw`, no guard | 688 069 | 0.17% | 1 277 424 | 8 | 704 |
-| vault `deposit`, refused | 990 213 | 0.25% | 2 523 422 | 7 | 0 |
-| allowlist `list` | 1 071 521 | 0.27% | 2 516 671 | 8 | 208 |
-| allowlist `check` | 970 406 | 0.24% | 2 514 352 | 6 | 0 |
-| allowlist `check`, not listed | 371 746 | 0.09% | 1 235 326 | 3 | 0 |
+| guard: passes | 743 530 | 0.19% | 2 453 008 | 5 | 0 |
+| guard: InvalidPolicy | 252 299 | 0.06% | 1 199 550 | 2 | 0 |
+| guard: RegistryUnavailable | 274 769 | 0.07% | 1 204 166 | 3 | 0 |
+| guard: Unattested | 716 652 | 0.18% | 2 451 600 | 5 | 0 |
+| guard: Stale | 743 546 | 0.19% | 2 453 008 | 5 | 0 |
+| guard: SeverityTooHigh | 743 546 | 0.19% | 2 453 008 | 5 | 0 |
+| guard: IssuerCanTakeIt | 743 530 | 0.19% | 2 453 008 | 5 | 0 |
+| registry `is_safe`, called directly | 475 204 | 0.12% | 1 252 434 | 3 | 0 |
+| vault `check` | 896 467 | 0.22% | 2 475 490 | 5 | 0 |
+| vault `deposit`, first | 1 160 565 | 0.29% | 2 479 591 | 11 | 704 |
+| vault `deposit`, later | 1 165 156 | 0.29% | 2 480 679 | 11 | 704 |
+| vault `withdraw`, no guard | 626 128 | 0.16% | 1 258 485 | 8 | 704 |
+| vault `deposit`, refused | 918 948 | 0.23% | 2 481 223 | 7 | 0 |
+| allowlist `list` | 964 046 | 0.24% | 2 474 063 | 8 | 208 |
+| allowlist `check` | 890 667 | 0.22% | 2 471 744 | 6 | 0 |
+| allowlist `check`, not listed | 353 999 | 0.09% | 1 215 978 | 3 | 0 |
 
 ### Size
 
 | Compiled contract | Bytes |
 |---|---:|
-| contract without the guard | 4 316 |
-| the same contract with it | 7 479 |
-| the example vault | 24 571 |
-| the example allowlist | 23 287 |
+| contract without the guard | 687 |
+| the same contract with it | 1 962 |
+| the example vault | 6 421 |
+| the example allowlist | 6 187 |
 
 <!-- end of generated part -->

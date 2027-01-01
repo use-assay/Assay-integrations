@@ -24,6 +24,15 @@ jobs:
       - run: make lint
       - run: make test
       - run: make check-wasm
+      - name: install the Stellar CLI
+        run: |
+          version=30.1.0 # the one evidence/build.sh asks for
+          archive="stellar-cli-${version}-x86_64-unknown-linux-gnu.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl -fsSLO "https://github.com/stellar/stellar-cli/releases/download/v${version}/${archive}"
+          echo "3b63e324c205273d06bced9a629b8b797b39bd160c75badfc261cebf0fcba67b  ${archive}" | sha256sum -c -
+          tar -xzf "$archive" stellar
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - run: make evidence
 
   # The one check to mark as required. A skipped required check counts as passing.

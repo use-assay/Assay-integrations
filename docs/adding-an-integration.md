@@ -42,6 +42,8 @@ make test lint check-wasm evidence
 
 The workspace finds a new crate in `contracts/` by itself, but these commands will not change
 `Cargo.lock` and stop if it is out of date. Run `cargo check` once first, and commit the lock file.
+`make evidence` needs Python 3 and
+[Stellar CLI 30.1.0](https://github.com/stellar/stellar-cli/releases/tag/v30.1.0).
 
 If yours should appear in [gate-behaviour.md](gate-behaviour.md), add it to `evidence/Cargo.toml`
 and to the list of crates in `evidence/build.sh`, and add its calls and size to

@@ -11,10 +11,10 @@ lint:
 # such build that is not run by the Stellar CLI, because a deployable contract needs
 # steps only the CLI does. This is only a check and keeps no artifact.
 check-wasm:
-	STELLAR_CLI_VERSION=30.0.0 cargo check --locked --target wasm32v1-none
+	STELLAR_CLI_VERSION=30.1.0 cargo check --locked --target wasm32v1-none
 
 # Measures the compiled contracts and checks docs/gate-behaviour.md against them.
-# UPDATE_EVIDENCE=1 writes the new figures instead.
+# UPDATE_EVIDENCE=1 writes the new figures instead. Needs Stellar CLI 30.1.0.
 evidence:
 	./evidence/build.sh
 	cargo test --locked -p evidence

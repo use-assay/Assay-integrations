@@ -28,4 +28,8 @@ Nothing has been released. The maintainer cuts releases: see the
 
 ### Corrections
 
-None yet.
+- 2027-01-01: `gate-behaviour.md` said the guard adds 3 163 bytes and the vault is 24 571. They are
+  1 275 and 6 421. The old figures, published on 2026-12-31, came from files the Stellar CLI had
+  not finished building, so they still held descriptions of types that a deployed contract does not
+  carry. Instruction counts were up to about a tenth too high for the same reason. Nobody using the guard
+  has to do anything.

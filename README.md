@@ -76,7 +76,7 @@ each.
 
 [What it does, and what it costs](docs/gate-behaviour.md) shows each of these happening to
 compiled contracts, and what the guard says about nine real assets. It uses about 0.2% of a
-transaction's instruction limit and adds about 3 KB to a contract.
+transaction's instruction limit and adds about 1.3 KB to a contract.
 
 A window of zero is refused because the registry reads it as "never expires" and
 `assay-gate` reads it as "this second only".
