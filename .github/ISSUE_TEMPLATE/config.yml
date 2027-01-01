@@ -1,7 +1,7 @@
 blank_issues_enabled: true
 contact_links:
   - name: The guard accepts something it should refuse
-    url: https://github.com/use-assay/assay-integrations/security/advisories/new
+    url: https://github.com/use-assay/assay-integrations/blob/main/SECURITY.md
     about: Report this privately, not as an issue.
   - name: A scan looks wrong
     url: https://github.com/use-assay/Assay/issues

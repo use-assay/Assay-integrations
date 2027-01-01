@@ -1,8 +1,6 @@
 # Security policy
 
-Report privately through
-[GitHub's advisory form](https://github.com/use-assay/assay-integrations/security/advisories/new).
-Please do not open a public issue first. There is no bounty.
+Report privately by email to deekhay7534@gmail.com. Please do not open a public issue first. There is no bounty.
 
 **Report privately:** anything that makes `assay-guard` accept an asset its policy should refuse,
 or that takes tokens out of an example contract.
