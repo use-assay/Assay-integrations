@@ -30,6 +30,9 @@ Use the real registry and a real Stellar Asset Contract, as the vault's tests do
 make test lint check-wasm evidence
 ```
 
-New crates in `contracts/` are picked up by themselves. If yours should appear in
+The workspace finds a new crate in `contracts/` by itself, but these commands will not change
+`Cargo.lock` and stop if it is out of date. Run `cargo check` once first, and commit the lock file.
+
+If yours should appear in
 [gate-behaviour.md](gate-behaviour.md), add its calls to `evidence/tests/evidence.rs` and run
 `UPDATE_EVIDENCE=1 make evidence`.
