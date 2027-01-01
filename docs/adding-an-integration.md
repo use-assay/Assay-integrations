@@ -34,5 +34,6 @@ The workspace finds a new crate in `contracts/` by itself, but these commands wi
 `Cargo.lock` and stop if it is out of date. Run `cargo check` once first, and commit the lock file.
 
 If yours should appear in
-[gate-behaviour.md](gate-behaviour.md), add its calls to `evidence/tests/evidence.rs` and run
+[gate-behaviour.md](gate-behaviour.md), add it to `evidence/Cargo.toml`, to the list of
+crates in `evidence/build.sh`, and its calls and size to `evidence/tests/evidence.rs`. Then run
 `UPDATE_EVIDENCE=1 make evidence`.
