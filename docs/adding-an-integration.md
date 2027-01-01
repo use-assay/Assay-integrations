@@ -11,9 +11,11 @@ example closest to yours:
 1. Take the registry address and the `Policy` when it is created, and call `policy.validate()`
    there. Never take either from a caller.
 2. Call `require_safe` before any call to the asset, wherever value comes **in**.
-3. Leave the way **out** unchecked. If you think yours needs a check, write an ADR first.
-4. Tell the user why an asset was refused, as the vault's `check` does.
-5. Say in the crate's first lines that it is an example and not audited.
+3. Ask again every time. Do not store "this asset passed" and rely on it later: the asset can turn
+   bad, and the attestation can expire, while your note still says yes.
+4. Leave the way **out** unchecked. If you think yours needs a check, write an ADR first.
+5. Tell the user why an asset was refused, as the vault's `check` does.
+6. Say in the crate's first lines that it is an example and not audited.
 
 ## Tests it must have
 
@@ -22,6 +24,7 @@ Use the real registry and a real Stellar Asset Contract, as both examples do.
 - A clean asset is accepted.
 - An unattested asset is not, and nothing is stored.
 - An attestation that expires stops new entries.
+- So does an asset that turns bad after it was accepted once.
 - Nobody can act for someone else, or for the admin if there is one. Use `mock_auths` with the wrong signer, because
   `mock_all_auths` allows everything and proves nothing here.
 - A policy that makes no sense is refused at creation.
