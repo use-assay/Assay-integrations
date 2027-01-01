@@ -135,8 +135,9 @@ cd assay-integrations
 make test lint check-wasm evidence
 ```
 
-`make evidence` also needs Python 3. To build another example, read
-[adding an integration](docs/adding-an-integration.md).
+New here? Start with [your first 15 minutes](docs/first-15-minutes.md), then
+[CONTRIBUTING.md](CONTRIBUTING.md). Report anything that gets past the guard
+[privately](SECURITY.md).
 
 ## Licence
 
