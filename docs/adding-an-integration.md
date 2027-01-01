@@ -1,7 +1,10 @@
 # Adding an integration
 
-An integration is a contract in `contracts/` that takes an asset in only when the guard allows it.
-[`contracts/vault`](../contracts/vault/src/lib.rs) is the one to copy from.
+An integration is a contract in `contracts/` that uses the guard to decide about an asset. Copy the
+example closest to yours:
+
+- [`contracts/vault`](../contracts/vault/src/lib.rs) holds tokens.
+- [`contracts/allowlist`](../contracts/allowlist/src/lib.rs) holds none. It answers other contracts.
 
 ## What it must do
 
@@ -14,15 +17,19 @@ An integration is a contract in `contracts/` that takes an asset in only when th
 
 ## Tests it must have
 
-Use the real registry and a real Stellar Asset Contract, as the vault's tests do.
+Use the real registry and a real Stellar Asset Contract, as both examples do.
 
-- A clean asset gets in, and the tokens really move.
-- An unattested asset does not, and nothing moves.
+- A clean asset is accepted.
+- An unattested asset is not, and nothing is stored.
 - An attestation that expires stops new entries.
-- After an asset is refused, whoever is already in can still get out.
-- One user cannot act for another. Use `mock_auths` with the wrong signer, because
+- Nobody can act for someone else, or for the admin if there is one. Use `mock_auths` with the wrong signer, because
   `mock_all_auths` allows everything and proves nothing here.
 - A policy that makes no sense is refused at creation.
+
+If it holds tokens:
+
+- They really move when an asset is accepted, and do not when it is refused.
+- After an asset is refused, whoever is already in can still get out.
 
 ## Checking it
 
