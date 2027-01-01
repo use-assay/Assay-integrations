@@ -21,6 +21,9 @@ holds its admin key, and the scan behind each attestation.
 | 9 | A bad token contract runs code during the check | The check comes before any call to the asset | An accepted token still runs in `transfer`. The balance is written before that call |
 | 10 | Holders are trapped when their asset is refused later | Withdrawals are not checked. `holders_can_leave_after_the_asset_is_refused` | The issuer can still freeze the token itself |
 | 11 | The policy is too loose | Severity over 4 and a window of zero are refused | A loose policy that is valid is obeyed. `a_loose_policy_lets_the_issuer_empty_the_vault` |
+| 12 | The allowlist's admin approves a bad asset | Assay is asked when it is listed and at every `check`. `the_admin_cannot_list_what_assay_refuses`, `a_listing_does_not_protect_an_asset_that_turns_bad` | Nothing stops the admin approving an asset Assay is wrong about |
+| 13 | The allowlist's admin key is stolen or lost | A thief can list only what Assay passes. Every listing ends within 30 days. `a_listing_lasts_at_most_thirty_days` | A thief can unlist everything, and the admin cannot be replaced. Either way nothing new gets in |
+| 14 | A contract asks the allowlist before letting people out | Nothing. The allowlist cannot tell why it is asked | Holders are trapped as soon as a listing runs out |
 
 ## Not covered
 
