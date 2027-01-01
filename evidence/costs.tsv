@@ -12,6 +12,10 @@ vault `deposit`, first	1280406	2521790	11	704
 vault `deposit`, later	1285797	2522878	11	704
 vault `withdraw`, no guard	688069	1277424	8	704
 vault `deposit`, refused	990213	2523422	7	0
+allowlist `list`	1071521	2516671	8	208
+allowlist `check`	970406	2514352	6	0
+allowlist `check`, not listed	371746	1235326	3	0
 size: contract without the guard	4316	0	0	0
 size: the same contract with it	7479	0	0	0
 size: the example vault	24571	0	0	0
+size: the example allowlist	23287	0	0	0

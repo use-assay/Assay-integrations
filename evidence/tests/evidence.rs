@@ -3,6 +3,7 @@
 //!
 //! `make evidence` checks. `UPDATE_EVIDENCE=1 make evidence` writes new figures.
 
+use assay_example_allowlist::AllowlistClient;
 use assay_example_vault::VaultClient;
 use assay_gate::{Safety, MECH_AUTH_REVOCABLE, MECH_CLAWBACK_ENABLED};
 use assay_guard::{Policy, Refusal};
@@ -215,6 +216,31 @@ fn vault_costs() -> Vec<Row> {
     rows
 }
 
+/// The allowlist, compiled. Another contract pays for `check` on every entry.
+fn allowlist_costs() -> Vec<Row> {
+    let world = World::attested(0, 0);
+    let list = AllowlistClient::new(
+        &world.env,
+        &world.env.register(
+            wasm("", "assay_example_allowlist").as_slice(),
+            (
+                Address::generate(&world.env),
+                &world.registry.address,
+                CUSTODY,
+            ),
+        ),
+    );
+    let mut rows = Vec::new();
+    list.list(&world.asset, &(NOW + DAY));
+    rows.push(("allowlist `list`".into(), world.used()));
+    list.check(&world.asset);
+    rows.push(("allowlist `check`".into(), world.used()));
+    list.unlist(&world.asset);
+    assert!(list.try_check(&world.asset).is_err());
+    rows.push(("allowlist `check`, not listed".into(), world.used()));
+    rows
+}
+
 fn sizes() -> Vec<Row> {
     let size = |name| wasm("", name).len() as i64;
     let (bare, gated) = (size("evidence_bare"), size("evidence_gated"));
@@ -222,6 +248,10 @@ fn sizes() -> Vec<Row> {
         ("size: contract without the guard", bare),
         ("size: the same contract with it", gated),
         ("size: the example vault", size("assay_example_vault")),
+        (
+            "size: the example allowlist",
+            size("assay_example_allowlist"),
+        ),
     ]
     .map(|(name, bytes)| (name.to_string(), [bytes, 0, 0, 0]))
     .to_vec()
@@ -236,6 +266,7 @@ fn measured() -> Vec<Row> {
     assert!(world.registry.is_safe(&world.asset, &2, &DAY));
     rows.push(("registry `is_safe`, called directly".into(), world.used()));
     rows.extend(vault_costs());
+    rows.extend(allowlist_costs());
     rows.extend(sizes());
     rows
 }

@@ -105,6 +105,9 @@ Policy: severity at most 2, at most a day old, no freezing, no clawback.
 | vault `deposit`, later | 1 285 797 | 0.32% | 2 522 878 | 11 | 704 |
 | vault `withdraw`, no guard | 688 069 | 0.17% | 1 277 424 | 8 | 704 |
 | vault `deposit`, refused | 990 213 | 0.25% | 2 523 422 | 7 | 0 |
+| allowlist `list` | 1 071 521 | 0.27% | 2 516 671 | 8 | 208 |
+| allowlist `check` | 970 406 | 0.24% | 2 514 352 | 6 | 0 |
+| allowlist `check`, not listed | 371 746 | 0.09% | 1 235 326 | 3 | 0 |
 
 ### Size
 
@@ -113,5 +116,6 @@ Policy: severity at most 2, at most a day old, no freezing, no clawback.
 | contract without the guard | 4 316 |
 | the same contract with it | 7 479 |
 | the example vault | 24 571 |
+| the example allowlist | 23 287 |
 
 <!-- end of generated part -->

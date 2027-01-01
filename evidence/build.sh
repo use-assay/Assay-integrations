@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 export STELLAR_CLI_VERSION=30.0.0
 build() { cargo build --quiet --release --locked --target wasm32v1-none "$@"; }
 
-build -p assay-example-vault -p evidence-gated -p evidence-bare
+build -p assay-example-vault -p assay-example-allowlist -p evidence-gated -p evidence-bare
 
 # The registry is built inside Assay's own workspace, at the pinned commit, so it
 # gets Assay's build settings and lock file.

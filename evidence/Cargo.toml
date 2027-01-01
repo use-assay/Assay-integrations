@@ -10,6 +10,7 @@ publish.workspace = true
 [dev-dependencies]
 assay-gate.workspace = true
 assay-guard.workspace = true
+assay-example-allowlist = { path = "../contracts/allowlist" }
 assay-example-vault = { path = "../contracts/vault" }
 soroban-sdk = { workspace = true, features = ["testutils"] }
 assay-safety-registry.workspace = true

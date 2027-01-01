@@ -182,6 +182,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
 
 [[package]]
+name = "assay-example-allowlist"
+version = "0.0.0"
+dependencies = [
+ "assay-gate",
+ "assay-guard",
+ "assay-safety-registry",
+ "soroban-sdk",
+]
+
+[[package]]
 name = "assay-example-vault"
 version = "0.0.0"
 dependencies = [
@@ -767,6 +777,7 @@ checksum = "40404c3f5f511ec4da6fe866ddf6a717c309fdbb69fbbad7b0f3edab8f2e835f"
 name = "evidence"
 version = "0.0.0"
 dependencies = [
+ "assay-example-allowlist",
  "assay-example-vault",
  "assay-gate",
  "assay-guard",
