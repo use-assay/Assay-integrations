@@ -1,0 +1,20 @@
+[package]
+name = "assay-example-allowlist"
+description = "A list of approved assets that expires, and that Assay can overrule"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["lib", "cdylib"]
+doctest = false
+
+[dependencies]
+assay-guard.workspace = true
+soroban-sdk.workspace = true
+
+[dev-dependencies]
+assay-gate.workspace = true
+assay-safety-registry.workspace = true
+soroban-sdk = { workspace = true, features = ["testutils"] }

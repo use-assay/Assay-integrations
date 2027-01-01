@@ -1,0 +1,8 @@
+# A mistake here reaches other people's contracts. See CONTRIBUTING.md.
+/crates/assay-guard/    @Fury03
+/Cargo.toml             @Fury03
+/Cargo.lock             @Fury03
+/rust-toolchain.toml    @Fury03
+/deny.toml              @Fury03
+/SECURITY.md            @Fury03
+/.github/               @Fury03

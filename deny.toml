@@ -1,0 +1,24 @@
+# `cargo deny check`: known vulnerabilities, licences, and where code comes from.
+[graph]
+all-features = true
+
+[advisories]
+# In soroban-env-host, which runs the tests. `make deps` checks that it is never
+# compiled into a contract. Remove it when the SDK has moved on.
+ignore = [
+    { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5: timing leaks. Tests hold no secrets." },
+]
+
+[licenses]
+allow = ["Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-3-Clause", "MIT", "Unicode-3.0"]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+# Assay is pinned by commit in Cargo.toml.
+allow-git = ["https://github.com/use-assay/Assay"]
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true

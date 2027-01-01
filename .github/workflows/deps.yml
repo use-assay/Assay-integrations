@@ -1,0 +1,23 @@
+name: deps
+
+# A new advisory can turn this red with no change here, so it is not part of ci-ok.
+on:
+  pull_request:
+    paths: [Cargo.lock, "**/Cargo.toml", deny.toml, Makefile, .github/workflows/deps.yml]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deny:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: cargo install cargo-deny --locked --version 0.22.3
+      - run: make deps

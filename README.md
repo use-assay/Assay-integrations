@@ -9,6 +9,7 @@ Guard code for Soroban contracts that check an asset with
 |---|---|
 | [`crates/assay-guard`](crates/assay-guard/src/lib.rs) | The guard: one function that returns the attestation or a reason to refuse |
 | [`contracts/vault`](contracts/vault/src/lib.rs) | A token vault built on it, tested with real Stellar Asset Contracts |
+| [`contracts/allowlist`](contracts/allowlist/src/lib.rs) | A list of approved assets for other contracts to ask, where approvals run out |
 
 ## What it does
 
@@ -75,7 +76,7 @@ each.
 
 [What it does, and what it costs](docs/gate-behaviour.md) shows each of these happening to
 compiled contracts, and what the guard says about nine real assets. It uses about 0.2% of a
-transaction's instruction limit and adds about 3 KB to a contract.
+transaction's instruction limit and adds about 1.3 KB to a contract.
 
 A window of zero is refused because the registry reads it as "never expires" and
 `assay-gate` reads it as "this second only".
@@ -92,6 +93,15 @@ It shows three decisions a real integration has to make:
 
 One of its tests shows the loss a loose policy allows: an issuer claws back everything the
 vault holds, and depositors are left with balances it cannot pay.
+
+## The allowlist
+
+Some teams want a person to approve each asset as well. Here an asset passes only if the admin
+listed it, the listing has not run out, and Assay still vouches for it. The admin cannot list an
+asset Assay refuses, and a listing does not protect one that turns bad. Listings last 30 days at
+most, so an approval nobody renews ends by itself.
+
+Contracts that use it should ask on the way in only, for the same reason as the vault.
 
 ## What it cannot do
 
@@ -125,8 +135,9 @@ cd assay-integrations
 make test lint check-wasm evidence
 ```
 
-`make evidence` also needs Python 3. To build another example, read
-[adding an integration](docs/adding-an-integration.md).
+New here? Start with [your first 15 minutes](docs/first-15-minutes.md), then
+[CONTRIBUTING.md](CONTRIBUTING.md). Report anything that gets past the guard
+[privately](SECURITY.md).
 
 ## Licence
 
