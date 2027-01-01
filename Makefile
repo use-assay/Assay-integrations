@@ -1,4 +1,4 @@
-.PHONY: test lint check-wasm evidence
+.PHONY: test lint check-wasm evidence deps
 
 test:
 	cargo test --locked
@@ -18,3 +18,11 @@ check-wasm:
 evidence:
 	./evidence/build.sh
 	cargo test --locked -p evidence
+
+# Known vulnerabilities, licences and sources. Needs cargo-deny. The second part
+# checks the reason deny.toml gives for what it ignores.
+deps:
+	cargo deny --locked check
+	@tree=$$(cargo tree --locked --target wasm32v1-none --edges normal) || exit 1; \
+	if echo "$$tree" | grep crypto-bigint; then \
+		echo "crypto-bigint is now compiled into a contract: see deny.toml"; exit 1; fi
